@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pina Cosméticos - Cosméticos Veganos de Alta Qualidade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9C27B0;
+            --primary-dark: #7B1FA2;
+            --secondary: #FF4081;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(156, 39, 176, 0.9), rgba(156, 39, 176, 0.8)), url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e91e63;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 5px solid var(--light-gray);
+        }
+        
+        .team-member h4 {
+            margin-bottom: 5px;
+        }
+        
+        .team-member p {
+            color: var(--gray);
+        }
+        
+        /* Carrossel de Produtos */
+        .products-carousel {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .product-slide {
+            min-width: 100%;
+            display: flex;
+            background: white;
+        }
+        
+        .product-image {
+            flex: 1;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+            /* Melhoria: garantir que a imagem cubra todo o espaço */
+            background-repeat: no-repeat;
+        }
+        
+        .product-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .product-content h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-content .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 15px 0;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .product-features li:before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-nav:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .carousel-prev {
+            left: 20px;
+        }
+        
+        .carousel-next {
+            right: 20px;
+        }
+        
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .carousel-dot.active {
+            background: var(--primary);
+        }
+        
+        /* Seção Newsletter */
+        .newsletter-section {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        /* Seção Artigos */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .article-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .article-content {
+            padding: 20px;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .article-title {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .article-excerpt {
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .read-more {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        /* Consultoria Vegana */
+        .vegan-consulting {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 0 auto;
+            max-width: 1000px;
+        }
+        
+        .consulting-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .service-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .service-input {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-input label {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .consulting-preview {
+            background: white;
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .consulting-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 15px;
+        }
+        
+        .consulting-service-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .consulting-company {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        .consulting-details {
+            margin-top: 20px;
+        }
+        
+        .details-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-bottom: 2px solid var(--dark);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .details-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .details-item:last-child {
+            border-bottom: none;
+        }
+        
+        .details-amount {
+            font-weight: bold;
+        }
+        
+        .consulting-description {
+            margin-top: 20px;
+        }
+        
+        .description-title {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .description-list {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .generate-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .generate-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-button i {
+            font-size: 1.5rem;
+        }
+        
+        .chat-container {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+        }
+        
+        .message.bot {
+            align-self: flex-start;
+            background-color: var(--light-gray);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .chat-input button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: var(--light-gray);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        .placeholder-img {
+            width: 150px;
+            height: 150px;
+            background-color: #e9ecef;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            border: 5px solid var(--light-gray);
+        }
+        
+        .values-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .values-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+        }
+        
+        .values-list li:before {
+            content: "❤️";
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Melhoria: Imagens responsivas para a equipe */
+        .member-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            border: 5px solid var(--light-gray);
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+            
+            .chat-container {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .product-slide {
+                flex-direction: column;
+            }
+            
+            .product-image {
+                min-height: 250px;
+            }
+            
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .consulting-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-spa"></i>
+                    Pina Cosméticos
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                    <li><a href="#artigos">Artigos</a></li>
+                    <li><a href="#consultoria">Consultoria</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Pina Cosméticos - Beleza Consciente</h1>
+            <p>Cosméticos veganos de alta qualidade com tecnologia, inovação e compromisso ético</p>
+            <a href="#produtos" class="btn">Conheça Nossos Produtos</a>
+            <a href="#consultoria" class="btn btn-outline" style="margin-left: 10px;">Consultoria Vegana</a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container">
+            <div class="section-title">
+                <h2>A Empresa</h2>
+                <p>A Pina é uma loja de cosméticos veganos que nasceu do desejo de oferecer produtos éticos, acessíveis e de excelente qualidade</p>
+            </div>
+            <div class="card">
+                <h3>Missão e Valores</h3>
+                <p>A Pina foi fundada por Maria, bioquímica formada pela UFMG, com especialização em cosméticos durante intercâmbio na França. Movida pelo desejo de criar produtos que unissem tecnologia, qualidade superior e valores éticos, ela desenvolveu formulações veganas inovadoras.</p>
+                <p>Nossos valores fundamentais:</p>
+                <ul class="values-list">
+                    <li>Veganismo e respeito aos animais</li>
+                    <li>Qualidade e inovação tecnológica</li>
+                    <li>Autenticidade e transparência</li>
+                    <li>Sustentabilidade e consumo consciente</li>
+                    <li>Empreendedorismo feminino</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Diferenciais da Pina</h3>
+                <p>Nossos produtos se destacam no mercado por:</p>
+                <ul class="product-features">
+                    <li>Formulações 100% veganas e cruelty-free</li>
+                    <li>Alta pigmentação e performance</li>
+                    <li>Texturas agradáveis e de fácil aplicação</li>
+                    <li>Preço acessível sem abrir mão da qualidade</li>
+                    <li>Compromisso com inovação e tecnologia</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Produtos</h2>
+                <p>Conheça nossa linha completa de cosméticos veganos</p>
+            </div>
+            
+            <div class="products-carousel">
+                <div class="carousel-container" id="carousel-container">
+                    <!-- Produto 1 -->
+                    <div class="product-slide">
+                        <div class="product-image" style="background-image: url('assets/images/blush-vegano.jpeg')"></div>
+                        <div class="product-content">
+                            <h3>Blush Vegano</h3>
+                            <p>Blush em pó com textura aveludada e alta pigmentação. Disponível em 6 tons que se adaptam a todos os tons de pele.</p>
+                            <div class="price">R$ 50,00</div>
+                            <ul class="product-features">
+                                <li>Formulação 100% vegana</li>
+                                <li>Alta durabilidade</li>
+                                <li>Textura aveludada</li>
+                                <li>Pigmentação intensa</li>
+                                <li>Dermatologicamente testado</li>
+                            </ul>
+                            <a href="#consultoria" class="btn">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Produto 2 -->
+                    <div class="product-slide">
+                        <div class="product-image" style="background-image: url('assets/images/batom-vegano.jpeg')"></div>
+                        <div class="product-content">
+                            <h3>Batom Líquido Vegano</h3>
+                            <p>Batom líquido de longa duração com acabamento mate. Não resseca os lábios e disponível em 12 cores incríveis.</p>
+                            <div class="price">R$ 60,00</div>
+                            <ul class="product-features">
+                                <li>Formulação 100% vegana</li>
+                                <li>Alta cobertura</li>
+                                <li>Longa duração (até 12h)</li>
+                                <li>Não resseca os lábios</li>
+                                <li>Enriquecido com vitaminas</li>
+                            </ul>
+                            <a href="#consultoria" class="btn">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Produto 3 -->
+                    <div class="product-slide">
+                        <div class="product-image" style="background-image: url('assets/images/sombra-vegana.jpeg')"></div>
+                        <div class="product-content">
+                            <h3>Paleta de Sombras Vegana</h3>
+                            <p>Paleta com 12 cores pigmentadas e de fácil blend. Inclui tons neutros e coloridos para criar looks diversificados.</p>
+                            <div class="price">R$ 85,00</div>
+                            <ul class="product-features">
+                                <li>Formulação 100% vegana</li>
+                                <li>Alta pigmentação</li>
+                                <li>Fácil de esfumar</li>
+                                <li>Pouca queda de produto</li>
+                                <li>Durabilidade prolongada</li>
+                            </ul>
+                            <a href="#consultoria" class="btn">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Produto 4 -->
+                    <div class="product-slide">
+                        <div class="product-image" style="background-image: url('assets/images/iluminador-vegano.jpeg')"></div>
+                        <div class="product-content">
+                            <h3>Iluminador Líquido Vegano</h3>
+                            <p>Iluminador de acabamento natural para um glow saudável. Pode ser usado puro ou misturado na base.</p>
+                            <div class="price">R$ 55,00</div>
+                            <ul class="product-features">
+                                <li>Formulação 100% vegana</li>
+                                <li>Acabamento natural</li>
+                                <li>Não obstrui os poros</li>
+                                <li>Pode ser usado na pele ou na maquiagem</li>
+                                <li>Enriquecido com óleos nutritivos</li>
+                            </ul>
+                            <a href="#consultoria" class="btn">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-nav carousel-prev" id="carousel-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-nav carousel-next" id="carousel-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="carousel-dots" id="carousel-dots">
+                    <!-- Os dots serão gerados pelo JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="newsletter" class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Fique por Dentro das Novidades</h2>
+                <p>Cadastre-se em nossa newsletter e receba conteúdos exclusivos, dicas de beleza vegana e ofertas especiais.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Seu melhor e-mail" required>
+                    <button type="submit" class="btn">Cadastrar</button>
+                </form>
+                <p style="margin-top: 15px; font-size: 0.9rem;">Respeitamos sua privacidade. Você pode cancelar a assinatura a qualquer momento.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="artigos" style="background-color: var(--light-gray);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Últimos Artigos</h2>
+                <p>Confira nossos conteúdos sobre beleza vegana e cuidados com a pele</p>
+            </div>
+            
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span>15 de Outubro, 2025</span>
+                            <span>Beleza Vegana</span>
+                        </div>
+                        <h3 class="article-title">Os Benefícios da Maquiagem Vegana para a Pele</h3>
+                        <p class="article-excerpt">Descubra como os cosméticos veganos podem transformar sua rotina de beleza, oferecendo resultados incríveis sem agredir a pele ou o meio ambiente.</p>
+                        <a href="#" class="read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-15562285785-2d1d44d47a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span>8 de Setembro, 2025</span>
+                            <span>Tendências</span>
+                        </div>
+                        <h3 class="article-title">Tendências de Maquiagem Vegana para 2026</h3>
+                        <p class="article-excerpt">Conheça as principais tendências que vão dominar o universo da maquiagem vegana no próximo ano, com cores, texturas e técnicas inovadoras.</p>
+                        <a href="#" class="read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span>1 de Outubro, 2025</span>
+                            <span>Dicas</span>
+                        </div>
+                        <h3 class="article-title">Como Fazer a Transição para uma Rotina de Beleza 100% Vegana</h3>
+                        <p class="article-excerpt">Guia prático para substituir gradualmente seus produtos de beleza por alternativas veganas, sem abrir mão da qualidade e eficácia.</p>
+                        <a href="#" class="read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="consultoria">
+        <div class="container">
+            <div class="section-title">
+                <h2>Consultoria Vegana</h2>
+                <p>Serviços especializados para empresas que desejam adotar práticas veganas</p>
+            </div>
+            
+            <div class="vegan-consulting">
+                <div class="consulting-form">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="company-name">Nome da Empresa</label>
+                            <input type="text" id="company-name" class="form-control" placeholder="Ex: Sua Marca de Cosméticos">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-name">Nome do Contato</label>
+                            <input type="text" id="contact-name" class="form-control" placeholder="Seu nome completo">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company-size">Porte da Empresa</label>
+                            <select id="company-size" class="form-control">
+                                <option value="">Selecione o porte</option>
+                                <option value="micro">Microempresa</option>
+                                <option value="pequena">Pequena Empresa</option>
+                                <option value="media">Média Empresa</option>
+                                <option value="grande">Grande Empresa</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service-description">Descrição do Serviço Necessário</label>
+                            <textarea id="service-description" class="form-control" placeholder="Descreva brevemente que tipo de consultoria você precisa"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-column">
+                        <h3>Serviços de Consultoria</h3>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-bottom: 20px;">Selecione os serviços de interesse</p>
+                        
+                        <div class="service-inputs">
+                            <div class="service-input">
+                                <label>
+                                    <input type="checkbox" id="formulation" value="1500"> 
+                                    Desenvolvimento de Formulações Veganas
+                                </label>
+                            </div>
+                            
+                            <div class="service-input">
+                                <label>
+                                    <input type="checkbox" id="certification" value="800"> 
+                                    Certificação Vegana
+                                </label>
+                            </div>
+                            
+                            <div class="service-input">
+                                <label>
+                                    <input type="checkbox" id="supply-chain" value="1200"> 
+                                    Análise de Cadeia de Fornecimento
+                                </label>
+                            </div>
+                            
+                            <div class="service-input">
+                                <label>
+                                    <input type="checkbox" id="labeling" value="600"> 
+                                    Consultoria em Rotulagem
+                                </label>
+                            </div>
+                            
+                            <div class="service-input">
+                                <label>
+                                    <input type="checkbox" id="marketing" value="900"> 
+                                    Estratégia de Marketing Vegano
+                                </label>
+                            </div>
+                            
+                            <div class="service-input">
+                                <label>
+                                    <input type="checkbox" id="training" value="700"> 
+                                    Treinamento para Equipe
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="generate-btn" id="generate-consulting">Gerar Proposta</button>
+                
+                <div class="consulting-preview" id="consulting-preview">
+                    <div class="consulting-header">
+                        <div class="consulting-service-name" id="preview-company-name">Nome da Empresa</div>
+                        <div class="consulting-company">Proposta de Consultoria Vegana</div>
+                    </div>
+                    
+                    <div class="consulting-details">
+                        <div class="details-title">SERVIÇOS SOLICITADOS</div>
+                        <div class="details-list" id="preview-services">
+                            <!-- Serviços selecionados aparecerão aqui -->
+                        </div>
+                        
+                        <div class="details-item">
+                            <span>Investimento Total:</span>
+                            <span class="details-amount" id="preview-total">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="consulting-description">
+                        <div class="description-title">DESCRIÇÃO DO SERVIÇO</div>
+                        <div class="description-list" id="preview-description">Descrição do serviço aparecerá aqui</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="container">
+            <div class="section-title">
+                <h2>Entre em Contato</h2>
+                <p>Tem dúvidas ou precisa de mais informações? Fale conosco!</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Informações de Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Belo Horizonte, MG</p>
+                    <p><i class="fas fa-phone"></i> (31) 99999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@pinacosmeticos.com</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Horário de Atendimento</h3>
+                    <p>Segunda a Sexta: 9h às 18h</p>
+                    <p>Sábado: 9h às 13h</p>
+                    <p>Domingo: Fechado</p>
+                    
+                    <h3 style="margin-top: 20px;">Formas de Pagamento</h3>
+                    <p>Cartão de crédito, débito, PIX e boleto bancário</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Newsletter</h3>
+                    <p>Cadastre-se para receber novidades e promoções</p>
+                    <form id="newsletter-form-2">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Seu e-mail" required>
+                        </div>
+                        <button type="submit" class="btn">Cadastrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="chat-widget">
+        <div class="chat-button" id="chat-button">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-container" id="chat-container">
+            <div class="chat-header">
+                <h3>Atendimento Pina Cosméticos</h3>
+                <button class="close-chat" id="close-chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    Olá! Sou a assistente virtual da Pina Cosméticos. Como posso ajudá-la hoje?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Digite sua mensagem...">
+                <button id="send-message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Pina Cosméticos</h3>
+                    <p>Cosméticos veganos de alta qualidade com tecnologia, inovação e compromisso ético.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <a href="#sobre">Sobre Nós</a>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#artigos">Artigos</a>
+                    <a href="#consultoria">Consultoria Vegana</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Políticas</h3>
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Trocas e Devoluções</a>
+                    <a href="#">FAQ</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <p>contato@pinacosmeticos.com</p>
+                    <p>(31) 99999-9999</p>
+                    <p>Belo Horizonte, MG</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Pina Cosméticos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carrossel de Produtos
+        document.addEventListener('DOMContentLoaded', function() {
+            const carouselContainer = document.getElementById('carousel-container');
+            const carouselPrev = document.getElementById('carousel-prev');
+            const carouselNext = document.getElementById('carousel-next');
+            const carouselDots = document.getElementById('carousel-dots');
+            
+            const slides = document.querySelectorAll('.product-slide');
+            const totalSlides = slides.length;
+            let currentSlide = 0;
+            
+            // Criar dots do carrossel
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.classList.add('carousel-dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                carouselDots.appendChild(dot);
+            }
+            
+            // Função para ir para um slide específico
+            function goToSlide(slideIndex) {
+                currentSlide = slideIndex;
+                carouselContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Atualizar dots ativos
+                document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+            
+            // Event listeners para navegação
+            carouselPrev.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                goToSlide(currentSlide);
+            });
+            
+            carouselNext.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                goToSlide(currentSlide);
+            });
+            
+            // Consultoria Vegana
+            const generateConsultingButton = document.getElementById('generate-consulting');
+            const serviceCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            
+            generateConsultingButton.addEventListener('click', () => {
+                // Obter valores dos campos
+                const companyName = document.getElementById('company-name').value || 'Nome da Empresa';
+                const serviceDescription = document.getElementById('service-description').value || 'Descrição do serviço aparecerá aqui';
+                
+                // Calcular serviços selecionados e total
+                let selectedServices = [];
+                let consultingTotal = 0;
+                
+                serviceCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        const serviceName = checkbox.parentElement.textContent.trim();
+                        const servicePrice = parseInt(checkbox.value);
+                        selectedServices.push({ name: serviceName, price: servicePrice });
+                        consultingTotal += servicePrice;
+                    }
+                });
+                
+                // Atualizar preview da consultoria
+                document.getElementById('preview-company-name').textContent = companyName;
+                document.getElementById('preview-description').textContent = serviceDescription;
+                
+                const servicesContainer = document.getElementById('preview-services');
+                servicesContainer.innerHTML = '';
+                
+                selectedServices.forEach(service => {
+                    const serviceElement = document.createElement('div');
+                    serviceElement.classList.add('details-item');
+                    serviceElement.innerHTML = `
+                        <span>${service.name}</span>
+                        <span class="details-amount">R$ ${service.price},00</span>
+                    `;
+                    servicesContainer.appendChild(serviceElement);
+                });
+                
+                document.getElementById('preview-total').textContent = `R$ ${consultingTotal},00`;
+            });
+            
+            // Chat Widget
+            const chatButton = document.getElementById('chat-button');
+            const chatContainer = document.getElementById('chat-container');
+            const closeChat = document.getElementById('close-chat');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendMessage = document.getElementById('send-message');
+            
+            chatButton.addEventListener('click', () => {
+                chatContainer.style.display = 'flex';
+            });
+            
+            closeChat.addEventListener('click', () => {
+                chatContainer.style.display = 'none';
+            });
+            
+            function addMessage(text, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user' : 'bot');
+                messageDiv.textContent = text;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            sendMessage.addEventListener('click', () => {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    chatInput.value = '';
+                    
+                    // Resposta automática
+                    setTimeout(() => {
+                        addMessage('Obrigada pela sua mensagem! Nossa equipe entrará em contato em breve.');
+                    }, 1000);
+                }
+            });
+            
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage.click();
+                }
+            });
+            
+            // Newsletter
+            const newsletterForm = document.getElementById('newsletter-form');
+            const newsletterForm2 = document.getElementById('newsletter-form-2');
+            
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Obrigada por se cadastrar em nossa newsletter!');
+                newsletterForm.reset();
+            });
+            
+            newsletterForm2.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Obrigada por se cadastrar em nossa newsletter!');
+                newsletterForm2.reset();
+            });
+        });
+    </script>
+</body>
+</html>
